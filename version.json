@@ -1,0 +1,5 @@
+{
+    "version": "0.2.1",
+    "windows": { "url": "https://ryanmcflydev.github.io/breakfast-club-brawlers-download/Breakfast-Club-Brawlers-0.2.1.exe", "sha256": "ba40e78f3eafd5d3a141f37796ba0367fa09322163967047cd5c15736631a502", "megabytes": 58 },
+    "android": { "url": "https://ryanmcflydev.github.io/breakfast-club-brawlers-download/Breakfast-Club-Brawlers-0.2.1.apk", "sha256": "678a06ff6a8d1f720d48622a72397de14194e759393f85bcf63256c37a97cc43", "megabytes": 89 }
+}
