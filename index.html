@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breakfast Club Brawlers</title>
+<meta name="description" content="Download Breakfast Club Brawlers for PC or Android.">
+<meta name="theme-color" content="#1B1020">
+<meta property="og:title" content="Breakfast Club Brawlers">
+<meta property="og:description" content="Download it for PC or Android.">
+<meta property="og:image" content="https://ryanmcflydev.github.io/breakfast-club-brawlers-download/logo.png">
+<link rel="icon" href="T_UI_FightToast.png">
+<style>
+@font-face { font-family: Gasoek; src: url(GasoekOne-Regular.ttf); font-display: swap; }
+@font-face { font-family: Barlow; src: url(BarlowCondensed-Bold.ttf); font-display: swap; }
+* { box-sizing: border-box; margin: 0; }
+body {
+  min-height: 100vh; min-height: 100svh; padding: 24px 20px 32px; overflow-x: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font: 22px/1.35 Barlow, "Arial Narrow", sans-serif; color: #1B1020;
+  background: radial-gradient(circle, #FFA31F 22%, transparent 24%) 0 0 / 28px 28px, #FFC82E;
+}
+.logo { width: min(500px, 88vw); height: auto; }
+.buttons { display: flex; flex-wrap: wrap; gap: 22px 30px; justify-content: center; width: 100%; margin: 20px 0 34px; }
+.button {
+  flex: 0 1 430px; padding: 18px 30px 20px; transform: skewX(-13deg); text-decoration: none; color: #fff;
+  background: #E8322B; border: 6px solid #1B1020; box-shadow: 9px 12px 0 #1B1020; transition: transform .12s, box-shadow .12s;
+}
+.button.android { background: #fff; color: #1B1020; }
+.button:hover, .button:focus-visible { transform: skewX(-13deg) translate(-3px, -4px); box-shadow: 13px 17px 0 #1B1020; outline: none; border-color: #fff; }
+.button.android:hover, .button.android:focus-visible { border-color: #E8322B; }
+.button:active { transform: skewX(-13deg) translate(5px, 7px); box-shadow: 4px 5px 0 #1B1020; }
+.button span { display: block; transform: skewX(13deg); }
+.title { font: clamp(20px, 5.6vw, 27px)/1.25 Gasoek, Impact, sans-serif; }
+.notes { max-width: 700px; padding: 16px 24px; background: #1B1020; color: #fff; }
+.notes p + p { margin-top: 10px; }
+.notes b { color: #FFC82E; }
+@media (prefers-reduced-motion: reduce) { .button { transition: none; } }
+</style>
+</head>
+<body>
+<h1><img class="logo" src="logo.png" alt="Breakfast Club Brawlers" width="950" height="590"></h1>
+<div class="buttons">
+  <a class="button" href="https://github.com/RyanMcflyDev/breakfast-club-brawlers-download/raw/windows/Breakfast-Club-Brawlers-Setup.exe"><span class="title">Download for PC</span><span>Windows 10 or 11</span></a>
+  <a class="button android" href="https://github.com/RyanMcflyDev/breakfast-club-brawlers-download/raw/android/Breakfast-Club-Brawlers.apk"><span class="title">Download for Android</span><span>Android 8 or newer</span></a>
+</div>
+<div class="notes">
+  <p><b>PC:</b> if Windows says it protected your PC, click More info, then Run anyway.</p>
+  <p><b>Android:</b> open the file, and if it asks, allow installs from your browser.</p>
+  <p>You only need to do this once. The game updates itself after that.</p>
+</div>
+</body>
+</html>
