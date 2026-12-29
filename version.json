@@ -1,13 +1,13 @@
 {
-    "version":  "0.3.0",
+    "version":  "0.4.0",
     "windows":  {
-                    "url":  "https://ryanmcflydev.github.io/breakfast-club-brawlers-download/Breakfast-Club-Brawlers-0.3.0.exe",
-                    "sha256":  "AD0AF7EC2B5460BB90A3D9C8579AEB65227CF7AF7E110686CEAA950EB95A15A8",
+                    "url":  "https://ryanmcflydev.github.io/breakfast-club-brawlers-download/Breakfast-Club-Brawlers-0.4.0.exe",
+                    "sha256":  "FBF2DF50AD929E60DCDCCAB9885B8F68EFA29177BBD002AC57DA36F414B83681",
                     "megabytes":  59
                 },
     "android":  {
-                    "url":  "https://ryanmcflydev.github.io/breakfast-club-brawlers-download/Breakfast-Club-Brawlers-0.3.0.apk",
-                    "sha256":  "96ED02CBE2904D9A6EBFFBBE87F87B34A308A2A0BCD62AE0510C6E8058B1B3F6",
+                    "url":  "https://ryanmcflydev.github.io/breakfast-club-brawlers-download/Breakfast-Club-Brawlers-0.4.0.apk",
+                    "sha256":  "5E2F4E6204946BC1AC7B52CBFEB31B7483A4BD5EE53FDF280F78C23F79B3D913",
                     "megabytes":  89
                 }
 }
