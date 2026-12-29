@@ -40,6 +40,9 @@ function fail(message) {
 // the first pinch or double tap would zoom the whole page
 for (const kind of ["gesturestart", "dblclick", "contextmenu"]) document.addEventListener(kind, event => event.preventDefault());
 
+// a small graphics chip can't keep up with a 4k screen, 1080p looks nearly the same
+const sharpness = () => Math.min(window.devicePixelRatio, 2, 1080 / Math.min(innerWidth, innerHeight));
+
 const script = document.createElement("script");
 script.src = "Build/Web.loader.js";
 script.onerror = () => fail("the game files didn't download");
@@ -51,11 +54,13 @@ script.onload = () => createUnityInstance(find("game"), {
   companyName: "DefaultCompany",
   productName: "Breakfast Club Brawlers",
   productVersion: "0.3.0",
-  // an iphone has three times the pixels it needs, two is still sharp
-  devicePixelRatio: Math.min(window.devicePixelRatio, 2),
+  devicePixelRatio: sharpness(),
   showBanner: (message, type) => { if (type === "error") fail(message); }
 }, progress => find("done").style.width = 100 * progress + "%")
-  .then(() => find("loading").style.display = "none")
+  .then(game => {
+    window.addEventListener("resize", () => game.Module.devicePixelRatio = sharpness());
+    find("loading").style.display = "none";
+  })
   .catch(fail);
 document.body.appendChild(script);
 </script>
