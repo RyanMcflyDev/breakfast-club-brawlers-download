@@ -10,6 +10,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Brawlers">
+<link rel="manifest" href="app.webmanifest">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <style>
@@ -20,14 +21,19 @@ canvas { display: block; width: 100%; height: 100%; outline: none; touch-action:
 .cover img { width: 96px; border-radius: 20px; }
 #bar { width: 220px; height: 10px; border-radius: 5px; background: #45364d; overflow: hidden; }
 #done { width: 0; height: 100%; background: #ffb52e; }
-#turn { display: none; }
+#turn, #play, #home, #full, #tip { display: none; }
+#play { padding: 16px 40px; border: 0; border-radius: 12px; background: #e8322b; color: #fff; font: bold 24px sans-serif; }
+#home { padding: 10px 20px; border: 2px solid #fff; border-radius: 10px; background: none; color: #fff; font: bold 15px sans-serif; }
+#full { position: fixed; top: max(8px, env(safe-area-inset-top)); left: max(8px, env(safe-area-inset-left)); padding: 8px 12px; border: 0; border-radius: 8px; background: #1b1420b0; color: #fff; font: bold 13px sans-serif; }
+#tip { font-size: 15px; line-height: 1.5; }
 @media (orientation: portrait) and (pointer: coarse) { #turn { display: flex; } }
 </style>
 </head>
 <body>
 <canvas id="game" tabindex="-1"></canvas>
-<div class="cover" id="loading"><img src="icon.png" alt=""><div id="bar"><div id="done"></div></div><div id="note">Loading...</div></div>
 <div class="cover" id="turn"><img src="icon.png" alt="">Turn your phone sideways to play</div>
+<div class="cover" id="loading"><img src="icon.png" alt=""><div id="bar"><div id="done"></div></div><div id="note">Loading...</div><button id="play">Tap to play</button><button id="home">Add to Home Screen</button><div id="tip">1. Tap the Share button in Safari<br>2. Scroll down and tap Add to Home Screen<br>3. Open the game from its new icon</div></div>
+<button id="full">Full screen</button>
 <script>
 const find = id => document.getElementById(id);
 
@@ -36,6 +42,44 @@ function fail(message) {
   find("loading").style.display = "flex";
   find("note").textContent = "It broke: " + message;
 }
+
+// touching the screen as the game starts gave an error in chrome, unity's older way of waiting doesn't
+delete WebAssembly.promising;
+delete WebAssembly.Suspending;
+
+// computers have full screen in the settings, and iphones only do it from the home screen
+const page = document.documentElement;
+const isPhone = matchMedia("(pointer: coarse)").matches && !navigator.standalone && !matchMedia("(display-mode: standalone)").matches;
+const canFill = isPhone && !!page.requestFullscreen;
+// android gives the page its own install box to open, iphones have to be shown the steps
+const isApple = /iPhone|iPad/.test(navigator.userAgent);
+let install;
+if (isPhone && isApple) find("home").style.display = "block";
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  install = event;
+  if (isPhone) find("home").style.display = "block";
+});
+window.addEventListener("appinstalled", () => find("home").style.display = "none");
+find("home").onclick = () => install ? install.prompt() : find("tip").style.display = "block";
+
+async function fill() {
+  try {
+    await page.requestFullscreen({ navigationUI: "hide" });
+    await screen.orientation.lock("landscape");
+  } catch { } // not every phone can lock it sideways
+}
+
+function start() {
+  find("loading").style.display = "none";
+  // only comes back if they leave full screen
+  const update = () => find("full").style.display = canFill && !document.fullscreenElement ? "block" : "none";
+  document.addEventListener("fullscreenchange", update);
+  if (canFill) fill().then(update);
+}
+
+find("full").onclick = fill;
+find("play").onclick = start;
 
 // the first pinch or double tap would zoom the whole page
 for (const kind of ["gesturestart", "dblclick", "contextmenu"]) document.addEventListener(kind, event => event.preventDefault());
@@ -59,7 +103,10 @@ script.onload = () => createUnityInstance(find("game"), {
 }, progress => find("done").style.width = 100 * progress + "%")
   .then(game => {
     window.addEventListener("resize", () => game.Module.devicePixelRatio = sharpness());
-    find("loading").style.display = "none";
+    if (!isPhone) return start();
+    // a phone only allows full screen after a tap
+    find("note").style.display = "none";
+    find("play").style.display = "block";
   })
   .catch(fail);
 document.body.appendChild(script);
